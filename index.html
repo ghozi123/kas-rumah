@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kas Rumah</title>
+<meta name="description" content="Catatan keuangan harian rumah tangga. Jalan tanpa internet, catatan hanya disimpan di HP.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kas Rumah">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+
+<div id="adegan" aria-hidden="true"></div>
+
+<main id="app">
+  <section class="layar" id="v-beranda">
+    <div class="isi">
+      <header class="atas">
+        <div><p id="b-salam">Selamat datang</p><h1 id="b-nama">Kas rumah</h1></div>
+        <div class="alat">
+          <button class="bulat kaca" data-aksi="intip" id="b-intip" aria-label="Sembunyikan nominal"></button>
+          <button class="bulat kaca" data-buka="setelan" aria-label="Setelan" data-ikon="settings"></button>
+        </div>
+      </header>
+      <div id="b-hero" class="hero"><p>Membuka catatan…</p></div>
+      <div id="b-isi" hidden>
+        <form id="f-cepat" class="cepat kaca" autocomplete="off">
+          <div class="cepat-baris">
+            <input id="cepat" type="text" enterkeyhint="done" placeholder="Ketik: bensin 50rb" aria-label="Catat cepat, misalnya bensin 50rb">
+            <button type="submit" id="cepat-ok" class="kirim" aria-label="Simpan catatan cepat" data-ikon="check" disabled></button>
+          </div>
+          <button type="button" id="cepat-lihat" class="cepat-lihat" data-aksi="cepat-detail" hidden></button>
+        </form>
+        <div id="b-ringkas"></div>
+        <div id="b-sisih"></div>
+        <div id="b-tagihan"></div>
+        <div id="b-minggu"></div>
+        <div id="b-dompet"></div>
+        <div id="b-akhir"></div>
+      </div>
+      <div id="b-kosong" hidden></div>
+    </div>
+  </section>
+
+  <section class="layar" id="v-riwayat" hidden>
+    <div class="isi">
+      <header class="atas"><h1>Riwayat</h1><div class="periode kaca" data-periode></div></header>
+      <label class="cari kaca"><span data-ikon="search"></span><input id="cari" type="search" placeholder="Cari catatan, kategori, dompet" aria-label="Cari transaksi"></label>
+      <div class="saring" id="r-saring" role="group" aria-label="Saring transaksi"></div>
+      <div id="r-daftar"></div>
+    </div>
+  </section>
+
+  <section class="layar" id="v-rencana" hidden>
+    <div class="isi">
+      <header class="atas"><h1>Rencana</h1></header>
+      <div class="ruas kaca" id="n-ruas" role="group" aria-label="Bagian rencana">
+        <button data-ruas="anggaran">Anggaran</button><button data-ruas="tagihan">Tagihan</button><button data-ruas="tabungan">Tabungan</button>
+      </div>
+      <div id="n-isi"></div>
+    </div>
+  </section>
+
+  <section class="layar" id="v-laporan" hidden>
+    <div class="isi">
+      <header class="atas"><h1>Laporan</h1><div class="periode kaca" data-periode></div></header>
+      <div id="l-isi"></div>
+    </div>
+  </section>
+</main>
+
+<div class="kabut-atas" aria-hidden="true"></div>
+
+<nav id="dok" aria-label="Menu utama">
+  <div class="tab kaca">
+    <i class="tanda" aria-hidden="true"></i>
+    <button data-tab="beranda"><span data-ikon="house"></span>Beranda</button>
+    <button data-tab="riwayat"><span data-ikon="receipt-text"></span>Riwayat</button>
+    <button data-tab="rencana"><span data-ikon="target"></span>Rencana</button>
+    <button data-tab="laporan"><span data-ikon="chart-pie"></span>Laporan</button>
+  </div>
+  <button class="tambah" data-buka="tx" aria-label="Catat transaksi" data-ikon="plus"></button>
+</nav>
+
+<div id="kabar" role="status" aria-live="polite"></div>
+<input id="berkas" type="file" accept=".json,application/json" hidden>
+<dialog id="lembar" aria-labelledby="judul-lembar"><div id="lembar-isi"></div></dialog>
+
+<script src="ikon.js"></script>
+<script src="adegan.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
